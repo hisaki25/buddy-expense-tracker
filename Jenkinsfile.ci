@@ -1,8 +1,11 @@
 pipeline {
-  agent any
+  agent {
+    dockerfile true
+  }
   stages {
     stage("Test") {
       steps {
+        sh "pnpm install --frozen-lockfile"
         echo "Test jenkins file for buddy-expense-tracker"
       }
     }
